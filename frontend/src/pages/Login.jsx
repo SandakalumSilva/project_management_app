@@ -1,14 +1,36 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import api from "../axios";
 
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
+    setMessage("");
     console.log(email);
     console.log(password);
+
+    try {
+      const response = await api.post("user/login", { email, password });
+      const token = response.data.token;
+      localStorage.setItem("token", token);
+      setMessage(response.data.message);
+      console.log("User", response.data.user);
+      console.log("token", response.data.token);
+    } catch (error) {
+      if (error && error.response.data.message) {
+        setMessage(error.response.data.message);
+      } else {
+        setMessage("Something went wrong");
+      }
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -79,8 +101,9 @@ function Login() {
           type="submit"
           className="w-full mb-3 bg-indigo-500 hover:bg-indigo-600/90 transition py-2.5 rounded text-white font-medium"
         >
-          Log In
+          {loading ? "Submitting..." : "Log In"}
         </button>
+        {message && <p>{message}</p>}
         <p className="text-center mt-4">
           Don't have an account?{" "}
           <Link to="/register" className="text-blue-500 underline">
