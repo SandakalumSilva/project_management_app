@@ -1,19 +1,67 @@
-import { Link, BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import {
+  Link,
+  BrowserRouter as Router,
+  Route,
+  Routes,
+  useLocation,
+} from "react-router-dom";
 import Home from "./pages/Home";
 import NavBar from "./components/NavBar";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Dashboard from "./pages/Dashboard";
+import ProtectedRoutes from "./components/ProtectedRoutes";
+import Projects from "./pages/Projects";
+import AddProject from "./pages/AddProject";
+
+function Layout() {
+  const location = useLocation();
+
+  const showNavBar = ["/", "/login", "/register"].includes(location.pathname);
+
+  return (
+    <>
+      {showNavBar && <NavBar />}
+      <Routes>
+        {/* Public Routes  */}
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+
+        {/* Protected Routes  */}
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoutes>
+              <Dashboard />
+            </ProtectedRoutes>
+          }
+        />
+        <Route
+          path="/projects"
+          element={
+            <ProtectedRoutes>
+              <Projects />
+            </ProtectedRoutes>
+          }
+        />
+        <Route
+          path="/projects/add"
+          element={
+            <ProtectedRoutes>
+              <AddProject />
+            </ProtectedRoutes>
+          }
+        />
+      </Routes>
+    </>
+  );
+}
 
 function App() {
   return (
     <Router>
-      <NavBar/>
-
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-      </Routes>
+      <Layout />
     </Router>
   );
 }
