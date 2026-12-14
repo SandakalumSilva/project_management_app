@@ -13,6 +13,7 @@ import Dashboard from "./pages/Dashboard";
 import ProtectedRoutes from "./components/ProtectedRoutes";
 import Projects from "./pages/Projects";
 import AddProject from "./pages/AddProject";
+import EditProject from "./pages/EditProject";
 
 function Layout() {
   const location = useLocation();
@@ -50,6 +51,15 @@ function Layout() {
           element={
             <ProtectedRoutes>
               <AddProject />
+            </ProtectedRoutes>
+          }
+        />
+
+        <Route
+          path="/project/edit/:id"
+          element={
+            <ProtectedRoutes>
+              <EditProject />
             </ProtectedRoutes>
           }
         />

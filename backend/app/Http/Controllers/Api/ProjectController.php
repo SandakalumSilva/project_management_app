@@ -54,15 +54,16 @@ class ProjectController extends Controller
      */
     public function update(ProjectRequest $request, Project $project)
     {
-        $project = $project->update([
-            'name' => $project->name,
-            'description' => $project->description,
-            'due_date' => $project->due_date,
-        ]);
-        return response()->json([
-            'message' => 'project updated successfuly',
-            'project' => $project
-        ],200);
+        $project->update([
+        'name' => $request->name,
+        'description' => $request->description,
+        'due_date' => $request->due_date,
+    ]);
+
+    return response()->json([
+        'message' => 'Project updated successfully',
+        'project' => $project->fresh()
+    ], 200);
     }
 
     /**
