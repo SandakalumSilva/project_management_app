@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import api from "../axios";
 import DashboardLayout from "../components/DashboardLayout";
+import { Link } from "react-router-dom";
 
 export default function Projects() {
   const [projects, setProjects] = useState([]);
@@ -25,6 +26,26 @@ export default function Projects() {
     };
     fetchProjects();
   }, []);
+
+  //delete project
+  const handleDelete = async (id) => {
+    const confirmDelete = window.confirm("Are you sure delete this project?");
+    if (!confirmDelete) return;
+
+    try {
+      const token = localStorage.getItem("token");
+      const response = await api.delete(`/project/${id}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      // remove the deleted project from ui
+      setProjects(projects.filter((project) => project.id !== id));
+      alert("project deleted successfully.");
+    } catch (error) {
+      console.error("error deleting project", error);
+    }
+  };
 
   return (
     <DashboardLayout>
@@ -77,10 +98,16 @@ export default function Projects() {
                       <button className="px-3 py-1 bg-blue-500 text-white text-sm rounded hover:bg-blue-600 transition">
                         View
                       </button>
-                      <button className="px-3 py-1 bg-yellow-400 text-white text-sm rounded hover:bg-yellow-500 transition">
+                      <Link
+                        to={`/project/edit/${project.id}`}
+                        className="px-3 py-1 bg-yellow-400 text-white text-sm rounded hover:bg-yellow-500 transition"
+                      >
                         Edit
-                      </button>
-                      <button className="px-3 py-1 bg-red-500 text-white text-sm rounded hover:bg-red-600 transition">
+                      </Link>
+                      <button
+                        onClick={() => handleDelete(project.id)}
+                        className="px-3 py-1 bg-red-500 text-white text-sm rounded hover:bg-red-600 transition"
+                      >
                         Delete
                       </button>
                     </td>
