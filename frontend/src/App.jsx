@@ -14,6 +14,9 @@ import ProtectedRoutes from "./components/ProtectedRoutes";
 import Projects from "./pages/Projects";
 import AddProject from "./pages/AddProject";
 import EditProject from "./pages/EditProject";
+import Tasks from "./pages/Tasks";
+import AddTask from "./pages/AddTasks";
+import EditTask from "./pages/EditTask";
 
 function Layout() {
   const location = useLocation();
@@ -63,6 +66,34 @@ function Layout() {
             </ProtectedRoutes>
           }
         />
+
+        <Route
+          path="/tasks"
+          element={
+            <ProtectedRoutes>
+              <Tasks />
+            </ProtectedRoutes>
+          }
+        />
+
+        <Route
+          path="/tasks/add"
+          element={
+            <ProtectedRoutes>
+              <AddTask />
+            </ProtectedRoutes>
+          }
+        />
+
+        <Route
+          path="/task/edit/:id"
+          element={
+            <ProtectedRoutes>
+              <EditTask />
+            </ProtectedRoutes>
+          }
+        />
+
       </Routes>
     </>
   );
