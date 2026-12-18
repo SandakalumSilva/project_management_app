@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import {toast} from "react-toastify";
 import api from "../axios";
 
 function Login() {
@@ -20,13 +21,19 @@ function Login() {
       const response = await api.post("user/login", { email, password });
       const token = response.data.token;
       localStorage.setItem("token", token);
-      setMessage(response.data.message);
+      const user = response.data.user;
+      localStorage.setItem("user", JSON.stringify(user));
+      // setMessage(response.data.message);
+      toast.success(response.data.message);
       navigate("/dashboard");
     } catch (error) {
+       console.log("Login error:", error);
       if (error && error.response.data.message) {
-        setMessage(error.response.data.message);
+        // setMessage(error.response.data.message);
+        toast.error(error.response.data.message);
       } else {
-        setMessage("Something went wrong");
+        // setMessage("Something went wrong");
+        toast.error("Something went wrong");
       }
     } finally {
       setLoading(false);
@@ -103,7 +110,7 @@ function Login() {
         >
           {loading ? "Submitting..." : "Log In"}
         </button>
-        {message && <p>{message}</p>}
+        {/* {message && <p>{message}</p>} */}
         <p className="text-center mt-4">
           Don't have an account?{" "}
           <Link to="/register" className="text-blue-500 underline">

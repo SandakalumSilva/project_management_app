@@ -14,7 +14,7 @@ class TaskController extends Controller
      */
     public function index()
     {
-        $tasks = Task::orderBy('id','desc');
+        $tasks = Task::orderBy('id','desc')->with('project')->get();
         return response()->json(['tasks'=>$tasks],200);
     }
 
