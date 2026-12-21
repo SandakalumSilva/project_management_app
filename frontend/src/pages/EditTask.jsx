@@ -3,8 +3,10 @@ import api from "../axios";
 import { useNavigate, useParams } from "react-router-dom";
 import DashboardLayout from "../components/DashboardLayout";
 import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 export default function EditTask() {
+  const { token } = useAuth();
   const { id } = useParams();
   const [projects, setProjects] = useState([]);
   const [projectId, setProjectId] = useState("");
@@ -18,7 +20,6 @@ export default function EditTask() {
   useEffect(() => {
     const fetchProjects = async () => {
       try {
-        const token = localStorage.getItem("token");
         const response = await api.get("/project", {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -38,7 +39,6 @@ export default function EditTask() {
   useEffect(() => {
     const fetchTask = async () => {
       try {
-        const token = localStorage.getItem("token");
         const response = await api.get(`/task/${id}`, {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -62,7 +62,6 @@ export default function EditTask() {
     setLoading(true);
 
     try {
-      const token = localStorage.getItem("token");
 
       const response = await api.put(
         `/task/${id}`,
@@ -171,7 +170,7 @@ export default function EditTask() {
 
             <div>
               <label className="block text-sm font-medium text-gray-700">
-               Task Status
+                Task Status
               </label>
               <select
                 value={status}

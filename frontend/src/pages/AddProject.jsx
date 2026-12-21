@@ -2,8 +2,10 @@ import { useState } from "react";
 import api from "../axios";
 import { useNavigate } from "react-router-dom";
 import DashboardLayout from "../components/DashboardLayout";
+import { useAuth } from "../context/AuthContext";
 
 export default function AddProject() {
+  const { token } = useAuth();
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [dueDate, setDueDate] = useState("");
@@ -16,8 +18,7 @@ export default function AddProject() {
     setLoading(true);
 
     try {
-      const token = localStorage.getItem("token");
-
+      
       await api.post(
         "/project",
         {
