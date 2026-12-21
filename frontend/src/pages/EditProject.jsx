@@ -2,8 +2,10 @@ import { useEffect, useState } from "react";
 import api from "../axios";
 import { useNavigate, useParams } from "react-router-dom";
 import DashboardLayout from "../components/DashboardLayout";
+import { useAuth } from "../context/AuthContext";
 
 export default function EditProject() {
+  const { token } = useAuth();
   const { id } = useParams();
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -14,7 +16,6 @@ export default function EditProject() {
   useEffect(() => {
     const fetchProject = async () => {
       try {
-        const token = localStorage.getItem("token");
         const response = await api.get(`/project/${id}`, {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -36,8 +37,6 @@ export default function EditProject() {
     setLoading(true);
 
     try {
-      const token = localStorage.getItem("token");
-
       const response = await api.put(
         `/project/${id}`,
         {

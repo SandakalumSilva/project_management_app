@@ -2,15 +2,16 @@ import React, { useEffect, useState } from "react";
 import api from "../axios";
 import DashboardLayout from "../components/DashboardLayout";
 import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 export default function Projects() {
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
+  const { token } = useAuth();
 
   useEffect(() => {
     const fetchProjects = async () => {
       try {
-        const token = localStorage.getItem("token");
         const response = await api.get("/project", {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -33,7 +34,6 @@ export default function Projects() {
     if (!confirmDelete) return;
 
     try {
-      const token = localStorage.getItem("token");
       const response = await api.delete(`/project/${id}`, {
         headers: {
           Authorization: `Bearer ${token}`,

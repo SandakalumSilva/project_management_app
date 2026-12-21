@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import {toast} from "react-toastify";
+import { toast } from "react-toastify";
 import api from "../axios";
+import { useAuth } from "../context/AuthContext";
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -9,25 +10,23 @@ function Login() {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     setMessage("");
-    console.log(email);
-    console.log(password);
 
     try {
       const response = await api.post("user/login", { email, password });
-      const token = response.data.token;
-      localStorage.setItem("token", token);
+      const token = response.data.token;      
       const user = response.data.user;
-      localStorage.setItem("user", JSON.stringify(user));
-      // setMessage(response.data.message);
+      login(token, user);
+     
       toast.success(response.data.message);
       navigate("/dashboard");
     } catch (error) {
-       console.log("Login error:", error);
+      console.log("Login error:", error);
       if (error && error.response.data.message) {
         // setMessage(error.response.data.message);
         toast.error(error.response.data.message);
